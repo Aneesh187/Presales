@@ -63,13 +63,38 @@ LLM Call Logs.
 3. `sys_choice` has no `sys_scope` column on this instance; empty scope on
    choice rows is normal.
 
+## Interim intake pipeline (subscription-era workflow)
+
+Until the instance has its own Claude API credential, the LLM stage of
+M1/M2 runs interactively in a Claude Code session (covered by the user's
+Claude subscription) instead of instance-side:
+
+1. Give Claude the RFP document in a Claude Code session.
+2. Claude extracts deal metadata + shreds requirements into a JSON file
+   conforming to the schema in `ingest_shredded_rfp.py` (see
+   `samples/sample-rfp-meridian.shred.json` for a worked example).
+3. `python3 servicenow/ingest_shredded_rfp.py <shred.json> --attach <source>`
+   validates the JSON, creates the RFP + requirements, attaches the source
+   document, and writes the `llm_call_log` audit row (sha256 of the source
+   text only — RFP content never goes in the log, per PRD §6).
+
+The instance-side pipeline will later produce the same JSON via outbound
+REST; the validation/insert path and schema stay identical. A worked sample
+(fictional client "Meridian Mutual", clearly labeled SAMPLE) is loaded on
+the instance as RFP0001003 with 14 requirements.
+
+Note: a Claude **Pro subscription cannot power the autonomous instance-side
+pipeline** — subscription auth has no API key and is licensed for Claude's
+own apps only. Production automation still needs an org API account.
+
 ## Still open for P1 completion
 
-- **LLM intake extraction (M1)** — blocked on the Claude API key for the
-  instance (connection & credential alias). The `llm_call_log` table and
-  `intake_extract` module choice are ready for it.
-- **Requirement shredder LLM pipeline (M2)** — same dependency; tables and
-  states are ready, shredding can be exercised manually meanwhile.
+- **Instance-side LLM intake extraction (M1)** — blocked on a Claude API
+  key for the instance (connection & credential alias). The `llm_call_log`
+  table and `intake_extract` module choice are ready for it; the interim
+  workflow above covers the gap.
+- **Instance-side shredder pipeline (M2)** — same dependency; tables,
+  states, and the ingest path are ready and exercised.
 - **Record producer / inbound email intake** — the form + attachment path
   works today; multi-channel intake still to add.
 - **ACLs** — tables currently rely on default scoped-app protection; role-based

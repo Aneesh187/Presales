@@ -31,9 +31,16 @@ before starting work.
   gotchas are documented in `servicenow/P1-BUILD-NOTES.md`.
 - The vendor prefix question is resolved: the instance company code is `ustgl`, so
   the scope is `x_ustgl_presales` (derived from the instance, not a free choice).
-- Remaining for P1: LLM intake extraction + shredder pipeline (blocked on the Claude
-  API key — store in a ServiceNow connection & credential alias, not in code or
-  repo), record producer / inbound email intake, role ACLs (needs security_admin in
+- **Interim intake pipeline works today without an API key**: the LLM stage
+  (metadata extraction + shredding) runs in a Claude Code session; the output JSON
+  is validated and loaded by `servicenow/ingest_shredded_rfp.py` (creates RFP +
+  requirements + llm_call_log audit row + source attachment). Worked sample:
+  `servicenow/samples/`. The user builds with a Claude Pro subscription — do NOT
+  attempt to wire subscription auth into the instance; instance-side autonomous
+  LLM calls await an org API key.
+- Remaining for P1: instance-side LLM pipeline (blocked on the Claude API key —
+  store in a ServiceNow connection & credential alias, not in code or repo),
+  record producer / inbound email intake, role ACLs (needs security_admin in
   the instance UI), coverage dashboard and matrix export.
 
 ## Conventions

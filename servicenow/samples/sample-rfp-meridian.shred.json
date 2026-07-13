@@ -1,0 +1,134 @@
+{
+  "rfp": {
+    "short_description": "SAMPLE - Meridian Mutual: ServiceNow implementation + managed services (RFP-2026-114)",
+    "client": "Meridian Mutual Insurance Group (SAMPLE)",
+    "request_type": "rfp",
+    "industry": "insurance",
+    "geography": "anz",
+    "submission_deadline": "2026-08-29 07:00:00",
+    "contract_vehicle": "3-year master services agreement, annual renewal options",
+    "evaluation_criteria": "Technical approach 35%, insurance-industry experience 25%, price 25%, transition plan 15%",
+    "qualification_gates": "ISO 27001 certification (current); ServiceNow Elite or Premier partner; >=3 ServiceNow implementations for regulated financial-services clients in last 5 years",
+    "deal_value": 2400000
+  },
+  "requirements": [
+    {
+      "source_section": "2.1",
+      "source_page": 1,
+      "verbatim_text": "The vendor MUST hold current ISO 27001 certification.",
+      "category": "security",
+      "mandatory": true,
+      "order": 10
+    },
+    {
+      "source_section": "2.2",
+      "source_page": 1,
+      "verbatim_text": "The vendor MUST be a ServiceNow Elite or Premier partner.",
+      "category": "commercial",
+      "mandatory": true,
+      "order": 20
+    },
+    {
+      "source_section": "2.3",
+      "source_page": 1,
+      "verbatim_text": "The vendor MUST have completed at least three ServiceNow implementations for regulated financial-services clients in the last five years.",
+      "category": "commercial",
+      "mandatory": true,
+      "order": 30
+    },
+    {
+      "source_section": "3.1",
+      "source_page": 1,
+      "verbatim_text": "The solution must implement ITSM (Incident, Problem, Change, Request) on the ServiceNow platform, current release minus no more than one.",
+      "category": "technical",
+      "mandatory": true,
+      "order": 40
+    },
+    {
+      "source_section": "3.2",
+      "source_page": 1,
+      "verbatim_text": "The solution must integrate with Meridian's existing Azure AD tenant for SSO and automated user lifecycle provisioning.",
+      "category": "technical",
+      "mandatory": true,
+      "order": 50
+    },
+    {
+      "source_section": "3.3",
+      "source_page": 1,
+      "verbatim_text": "The vendor must migrate approximately 45,000 open and historical records from the incumbent Cherwell system with full audit history.",
+      "category": "technical",
+      "mandatory": true,
+      "order": 60
+    },
+    {
+      "source_section": "3.4",
+      "source_page": 1,
+      "verbatim_text": "All data must be hosted in Australian data centre regions; no customer data may leave Australian jurisdiction.",
+      "category": "security",
+      "mandatory": true,
+      "order": 70
+    },
+    {
+      "source_section": "3.5",
+      "source_page": 1,
+      "verbatim_text": "The solution should provide a customer self-service portal with knowledge base, virtual agent, and service catalog.",
+      "category": "technical",
+      "mandatory": false,
+      "order": 80
+    },
+    {
+      "source_section": "4.1",
+      "source_page": 2,
+      "verbatim_text": "Pricing must be presented as fixed price for implementation and monthly recurring for managed services, in AUD, exclusive of GST.",
+      "category": "commercial",
+      "mandatory": true,
+      "order": 90
+    },
+    {
+      "source_section": "4.2",
+      "source_page": 2,
+      "verbatim_text": "The vendor must provide a rate card for out-of-scope change requests.",
+      "category": "commercial",
+      "mandatory": true,
+      "order": 100
+    },
+    {
+      "source_section": "5.1",
+      "source_page": 2,
+      "verbatim_text": "The vendor must comply with the Australian Privacy Act 1988 (Cth) and APRA prudential standard CPS 234 (Information Security).",
+      "category": "legal",
+      "mandatory": true,
+      "order": 110
+    },
+    {
+      "source_section": "5.2",
+      "source_page": 2,
+      "verbatim_text": "Proposed subcontractors must be disclosed and are subject to Meridian's prior written approval.",
+      "category": "legal",
+      "mandatory": true,
+      "order": 120
+    },
+    {
+      "source_section": "6.1",
+      "source_page": 2,
+      "verbatim_text": "Priority 1 incidents: response within 15 minutes, restoration within 4 hours, 24x7.",
+      "category": "technical",
+      "mandatory": true,
+      "order": 130
+    },
+    {
+      "source_section": "6.2",
+      "source_page": 2,
+      "verbatim_text": "The vendor should describe its approach to continuous improvement, including quarterly service reviews.",
+      "category": "commercial",
+      "mandatory": false,
+      "order": 140
+    }
+  ],
+  "llm_call": {
+    "module": "shred",
+    "model": "claude (interactive claude-code session)",
+    "prompt_sha256": "495aa50d43c3ccb69df25fd1f094592aa020e0c4dbe4ce2ce350cd4d46808622",
+    "validation_result": "passed"
+  }
+}
